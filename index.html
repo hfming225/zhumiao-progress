@@ -20,7 +20,14 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,Bl
 .hero .eyebrow{font-size:13px;opacity:.8;letter-spacing:.06em}
 .hero h1{margin:6px 0 2px;font-size:24px;letter-spacing:.04em}
 .hero .rule{width:56px;height:3px;background:var(--gold);border-radius:2px;margin:10px auto 0}
-.tabs{position:sticky;top:0;z-index:5;display:flex;gap:8px;margin:12px 0;padding:6px;background:rgba(241,244,248,.94);backdrop-filter:blur(6px);border-radius:14px}
+.bar-top{position:sticky;top:0;z-index:5;margin:12px -4px;padding:6px 4px 8px;background:rgba(241,244,248,.95);backdrop-filter:blur(6px)}
+.tabs{display:flex;gap:8px}
+.filters{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;align-items:center}
+.filters .lb{font-size:12px;color:var(--sub);margin-right:2px}
+.fchip{font:inherit;font-size:14px;padding:6px 10px;border-radius:99px;border:1px solid var(--line);background:#fff;color:var(--sub);cursor:pointer;min-height:34px;-webkit-tap-highlight-color:transparent}
+.fchip[aria-pressed=true]{background:var(--c,#163656);border-color:var(--c,#163656);color:#fff;font-weight:700}
+.fchip[aria-pressed=true]::before{content:"✓";margin-right:2px}
+.empty{background:#fff;border-radius:18px;padding:24px 16px;text-align:center;color:var(--sub)}
 .tab{flex:1;border:1px solid var(--line);background:#fff;color:var(--sub);font:inherit;font-weight:700;font-size:16px;padding:10px 0;border-radius:12px;cursor:pointer}
 .tab[aria-selected=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
 .card{background:#fff;border-radius:18px;padding:16px 14px;margin:0 0 14px;box-shadow:0 2px 10px rgba(22,54,86,.06)}
@@ -68,10 +75,20 @@ footer a{color:var(--sub)}
     <div style="font-size:14px;opacity:.9">男子部・女子部｜每月全國區長會後更新</div>
     <div class="rule"></div>
   </header>
+  <div class="bar-top">
   <nav class="tabs" role="tablist">
     <button class="tab" role="tab" data-k="ymd" aria-selected="true">男子部</button>
     <button class="tab" role="tab" data-k="ywd" aria-selected="false">女子部</button>
   </nav>
+  <div class="filters" role="group" aria-label="選擇區（可複選）">
+    <span class="lb">區</span>
+    <button class="fchip" data-r="all" style="--c:#556273">全部</button>
+    <button class="fchip" data-r="hc" style="--c:#1f4e7a">新竹</button>
+    <button class="fchip" data-r="zx" style="--c:#2f786e">竹縣</button>
+    <button class="fchip" data-r="ml" style="--c:#7a5030">苗栗</button>
+    <button class="fchip" data-r="tot" style="--c:#163656">圈合計</button>
+  </div>
+  </div>
   <main id="main"></main>
   <footer id="foot"></footer>
 </div>
@@ -79,7 +96,7 @@ footer a{color:var(--sub)}
  "title": "竹苗圈 擴大進度・兩年三倍",
  "data_date": "2026-11-29",
  "checkpoint": "2027-05-31",
- "generated_at": "2026-11-29 22:13",
+ "generated_at": "2026-11-29 22:19",
  "items": [
   "個人資料卡",
   "御本尊",
@@ -692,23 +709,52 @@ footer a{color:var(--sub)}
 (function(){
 var D=JSON.parse(document.getElementById('data').textContent);
 var COL={"新竹區":["#1f4e7a","#e6eef6"],"竹縣區":["#2f786e","#e6f2ef"],"苗栗區":["#7a5030","#f4ece4"],"竹苗圈合計":["#163656","#e8ecf4"]};
+var CODE={hc:"新竹區",zx:"竹縣區",ml:"苗栗區",tot:"竹苗圈合計"},ORDER=["hc","zx","ml","tot"];
+function nm(c){return CODE[c]}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function cls(r){return r==null?"na":r>=100?"g":r<50?"o":"m"}
 function pct(r){return r==null?"—":r.toFixed(1)+"%"}
+function rt(g,d){return g?Math.round(d/g*1000)/10:null}
 function md(s){var p=s.split("-");return (+p[1])+"/"+(+p[2])}
 function bar(r,mark){var w=r==null?0:Math.min(r,100),c=cls(r);return '<div class="bar'+(mark?' mark':'')+'"><i class="'+(c=="g"?"g-bar":c=="o"?"o-bar":"")+'" style="width:'+w+'%"></i></div>'}
 function prevSnap(){var h=D.history.filter(function(s){return s.date<D.data_date});return h.length?h[h.length-1]:null}
-function sumExp(exp,item){var g=0,d=0;D.districts.forEach(function(x){var v=exp&&exp[x]&&exp[x][item];if(v){g+=v.goal;d+=v.done}});return {goal:g,done:d}}
-function render(k){
-  var P=D.depts[k],h="",tot=P.expansion[P.expansion.length-1].items,x3t=P.x3[P.x3.length-1];
+/* state: tab k + selected region codes; kept in URL hash (#ymd&r=hc,zx) and localStorage */
+var st={k:"ymd",sel:ORDER.slice()};
+function readState(){
+  var h=location.hash.replace(/^#/,""),parts=h.split("&"),gotR=false;
+  parts.forEach(function(p){if(p=="ymd"||p=="ywd")st.k=p;if(p.indexOf("r=")==0){gotR=true;st.sel=p.slice(2).split(",").filter(function(c){return CODE[c]})}});
+  if(!gotR){try{var v=localStorage.getItem("zm_regions");if(v!==null)st.sel=v?v.split(",").filter(function(c){return CODE[c]}):[]}catch(e){}}
+}
+function writeState(){
+  var all=st.sel.length==ORDER.length,h="#"+st.k+(all?"":"&r="+st.sel.join(","));
+  history.replaceState(null,"",h);try{localStorage.setItem("zm_regions",st.sel.join(","))}catch(e){}
+}
+function has(c){return st.sel.indexOf(c)>=0}
+/* aggregate for tiles/history: 圈合計 if selected, else sum of selected districts */
+function aggScope(){
+  if(has("tot"))return {label:"圈",dists:D.districts.slice(),circle:true};
+  var ds=ORDER.slice(0,3).filter(has).map(nm);
+  return {label:ds.map(function(x){return x.replace("區","")}).join("＋"),dists:ds,circle:false};
+}
+function sumExp(exp,item,ds){var g=0,d=0;ds.forEach(function(x){var v=exp&&exp[x]&&exp[x][item];if(v){g+=v.goal;d+=v.done}});return {goal:g,done:d}}
+function sumX3(x3,sc){if(!x3)return null;if(sc.circle)return x3["竹苗圈合計"]||null;var g=0,d=0,ok=false;sc.dists.forEach(function(x){if(x3[x]){g+=x3[x].goal;d+=x3[x].done;ok=true}});return ok?{goal:g,done:d}:null}
+function chg(label,a,b){return '<li>'+label+'：'+a+' → '+b+' <span class="'+(b>a?'up':'down')+'">'+(b>a?'▲':'▼')+Math.abs(b-a)+'</span></li>'}
+function render(){
+  var k=st.k,P=D.depts[k],h="";
+  document.querySelectorAll('.tab').forEach(function(b){b.setAttribute('aria-selected',b.dataset.k==k)});
+  document.querySelectorAll('.fchip').forEach(function(b){var r=b.dataset.r;b.setAttribute('aria-pressed',r=="all"?st.sel.length==ORDER.length:has(r))});
+  if(!st.sel.length){document.getElementById('main').innerHTML='<div class="empty">請在上方至少選一區（或按「全部」）。</div>';return}
+  var sc=aggScope(),cur=D.history.filter(function(s){return s.date==D.data_date})[0];
+  // tiles
   h+='<section class="summary">';
-  tot.forEach(function(i){if(!i.goal&&i.item=="御本尊"){h+='<div class="kpi"><div class="k">圈・御本尊</div><div class="v">'+i.done+'</div><div class="s">目標 0（以「—」計）</div></div>';return}
-    h+='<div class="kpi"><div class="k">圈・'+esc(i.item)+'</div><div class="v"><span class="'+(i.rate>=100?'up':i.rate<50?'down':'')+'">'+pct(i.rate)+'</span></div><div class="s">'+i.done+' ／ 目標 '+i.goal+'</div></div>'});
+  D.items.forEach(function(it){var v=sumExp(cur[k].expansion,it,sc.dists),r=rt(v.goal,v.done);
+    if(!v.goal){h+='<div class="kpi"><div class="k">'+esc(sc.label)+'・'+esc(it)+'</div><div class="v">'+v.done+'</div><div class="s">目標 0（以「—」計）</div></div>';return}
+    h+='<div class="kpi"><div class="k">'+esc(sc.label)+'・'+esc(it)+'</div><div class="v"><span class="'+(r>=100?'up':r<50?'down':'')+'">'+pct(r)+'</span></div><div class="s">'+v.done+' ／ 目標 '+v.goal+'</div></div>'});
   h+='</section>';
   // A. expansion
   h+='<section class="card"><h2>擴大進度（'+P.label+'）<span class="chip">資料 '+md(D.data_date)+'</span></h2>';
   h+='<div class="note">各區為「'+P.label+'・區合計」；實動會員取自「彈性目標_其他_手動輸入（實動會員數）」；目標為 0 時比例以「—」標示</div>';
-  P.expansion.forEach(function(d){var c=COL[d.name];
+  P.expansion.forEach(function(d){if(st.sel.indexOf(ORDER[Object.values(CODE).indexOf(d.name)])<0)return;var c=COL[d.name];
     h+='<div class="dist'+(d.total?' total':'')+'"><div class="dh" style="border-color:'+c[0]+';background:'+c[1]+';color:'+c[0]+'">'+esc(d.name)+'</div>';
     d.items.forEach(function(i){h+='<div class="row"><div class="it">'+esc(i.item)+'</div><div><div class="nums">達成 <b>'+i.done+'</b> ／ 目標 '+i.goal+'</div>'+bar(i.rate)+'</div><div class="pill '+cls(i.rate)+'">'+pct(i.rate)+'</div></div>'});
     h+='</div>'});
@@ -716,34 +762,37 @@ function render(k){
   // B. 3x
   var days=Math.round((new Date(D.checkpoint)-new Date(D.data_date))/864e5);
   h+='<section class="card x3"><h2>兩年三倍（個人資料卡）<span class="chip">看板 '+esc(P.x3_updated)+'</span></h2>';
-  h+='<div class="note">達成率＝2026 達成 ÷ 兩年三倍目標（到 2027 年底完成）；金線為 75%，'+(days>0?'到 2027/5 底檢核還有 '+days+' 天':'5 月底檢核日已過')+'</div>';
-  h+='<div class="dist">';
-  P.x3.forEach(function(r){var c=COL[r.name];var rem=r.remain==="已達成"?'<span class="remain ok">已達成</span>':'<span class="remain">還差 '+r.remain+'</span>';
+  h+='<div class="note">達成率＝2026 達成 ÷ 兩年三倍目標（到 2027 年底完成）；金線為 75%，'+(days>0?'到 2027/5 底檢核還有 '+days+' 天':'5 月底檢核日已過')+'</div><div class="dist">';
+  P.x3.forEach(function(r){if(st.sel.indexOf(ORDER[Object.values(CODE).indexOf(r.name)])<0)return;var c=COL[r.name];var rem=r.remain==="已達成"?'<span class="remain ok">已達成</span>':'<span class="remain">還差 '+r.remain+'</span>';
     h+='<div class="row'+(r.total?' total':'')+'" style="border-left:5px solid '+c[0]+(r.total?';background:'+c[1]:'')+'"><div class="it" style="color:'+c[0]+';font-weight:700">'+esc(r.name.replace("竹苗圈合計","圈合計"))+'</div><div><div class="nums">2026 達成 <b>'+r.done+'</b> ／ 目標 '+r.goal+'　'+rem+'</div>'+bar(r.rate,true)+'</div><div class="pill '+cls(r.rate)+'">'+pct(r.rate)+'</div></div>'});
   h+='</div></section>';
-  // C. history
-  var prev=prevSnap(),cur=D.history.filter(function(s){return s.date==D.data_date})[0];
+  // C. history (filtered)
+  var prev=prevSnap();
   h+='<section class="card"><h2>變化與歷史</h2>';
   if(prev&&cur){var ch=[];
-    D.districts.forEach(function(x){D.items.forEach(function(it){var a=prev[k].expansion[x]&&prev[k].expansion[x][it],b=cur[k].expansion[x][it];if(a&&b&&a.done!=b.done)ch.push('<li>'+x+'・'+it+'：'+a.done+' → '+b.done+' <span class="'+(b.done>a.done?'up':'down')+'">'+(b.done>a.done?'▲':'▼')+Math.abs(b.done-a.done)+'</span></li>')})});
-    if(prev[k].x3&&cur[k].x3){Object.keys(cur[k].x3).forEach(function(x){var a=prev[k].x3[x],b=cur[k].x3[x];if(a&&b&&a.done!=b.done)ch.push('<li>兩年三倍・'+x+'：'+a.done+' → '+b.done+' <span class="'+(b.done>a.done?'up':'down')+'">'+(b.done>a.done?'▲':'▼')+Math.abs(b.done-a.done)+'</span></li>')})}
-    h+='<div class="note">與上次資料（'+md(prev.date)+'）相比：</div>'+(ch.length?'<ul class="chg">'+ch.join('')+'</ul>':'<div style="font-size:14px">各區擴大進度的達成數都沒有變動。</div>');
+    ORDER.slice(0,3).filter(has).map(nm).forEach(function(x){D.items.forEach(function(it){var a=prev[k].expansion[x]&&prev[k].expansion[x][it],b=cur[k].expansion[x][it];if(a&&b&&a.done!=b.done)ch.push(chg(x+'・'+it,a.done,b.done))})});
+    if(has("tot"))D.items.forEach(function(it){var a=sumExp(prev[k].expansion,it,D.districts),b=sumExp(cur[k].expansion,it,D.districts);if(a.done!=b.done)ch.push(chg('圈合計・'+it,a.done,b.done))});
+    if(prev[k].x3&&cur[k].x3)st.sel.map(nm).forEach(function(x){var a=prev[k].x3[x],b=cur[k].x3[x];if(a&&b&&a.done!=b.done)ch.push(chg('兩年三倍・'+x.replace("竹苗圈合計","圈合計"),a.done,b.done))});
+    h+='<div class="note">與上次資料（'+md(prev.date)+'）相比（已選的區）：</div>'+(ch.length?'<ul class="chg">'+ch.join('')+'</ul>':'<div style="font-size:14px">已選的區，達成數都沒有變動。</div>');
   }else{h+='<div class="note">之後每月更新時，這裡會顯示和上個月相比的變化。</div>'}
-  h+='<div class="note" style="margin-top:12px">圈合計歷次資料（達成／目標）</div><div class="scroll"><table class="h"><tr><th>資料日期</th>';
+  h+='<div class="note" style="margin-top:12px">'+esc(sc.circle?'圈合計':sc.label+' 合計')+'・歷次資料（達成／目標）</div><div class="scroll"><table class="h"><tr><th>資料日期</th>';
   D.items.forEach(function(it){h+='<th>'+it+'</th>'});h+='<th>兩年三倍</th></tr>';
   D.history.slice().reverse().forEach(function(s){h+='<tr><td>'+s.date.replace(/-/g,'/')+'</td>';
-    D.items.forEach(function(it){var v=sumExp(s[k].expansion,it);h+='<td>'+v.done+'／'+v.goal+'</td>'});
-    var x=s[k].x3&&s[k].x3["竹苗圈合計"];h+='<td>'+(x?x.done+'／'+x.goal:'—')+'</td></tr>'});
+    D.items.forEach(function(it){var v=sumExp(s[k].expansion,it,sc.dists);h+='<td>'+v.done+'／'+v.goal+'</td>'});
+    var x=sumX3(s[k].x3,sc);h+='<td>'+(x?x.done+'／'+x.goal:'—')+'</td></tr>'});
   h+='</table></div></section>';
   document.getElementById('main').innerHTML=h;
-  document.querySelectorAll('.tab').forEach(function(b){b.setAttribute('aria-selected',b.dataset.k==k)});
 }
 document.getElementById('eyebrow').textContent='資料日期 '+D.data_date.replace(/-/g,'/');
-var x3u=D.depts.ymd.x3_updated;
 document.getElementById('foot').innerHTML='資料來源：統監系統 2026 年度目標達成進度表（'+md(D.data_date)+' 匯出，各區男子部／女子部區合計）<br>兩年三倍達成看板：<a href="'+D.depts.ymd.x3_url+'" rel="noopener">男子部</a>（'+esc(D.depts.ymd.x3_updated)+'）・<a href="'+D.depts.ywd.x3_url+'" rel="noopener">女子部</a>（'+esc(D.depts.ywd.x3_updated)+'）<br>僅呈現統計數字，不含個人資料｜頁面產生 '+esc(D.generated_at)+'（台北時間）';
-var k=(location.hash=="#ywd")?"ywd":"ymd";
-document.querySelectorAll('.tab').forEach(function(b){b.onclick=function(){render(b.dataset.k);history.replaceState(null,'','#'+b.dataset.k)}});
-render(k);
+readState();
+document.querySelectorAll('.tab').forEach(function(b){b.onclick=function(){st.k=b.dataset.k;writeState();render()}});
+document.querySelectorAll('.fchip').forEach(function(b){b.onclick=function(){var r=b.dataset.r;
+  if(r=="all")st.sel=st.sel.length==ORDER.length?[]:ORDER.slice();
+  else{st.sel=has(r)?st.sel.filter(function(c){return c!=r}):st.sel.concat([r]);st.sel=ORDER.filter(has)}
+  writeState();render()}});
+window.addEventListener('hashchange',function(){readState();render()});
+render();
 })();
 </script>
 </body>
