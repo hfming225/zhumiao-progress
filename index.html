@@ -27,6 +27,17 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,Bl
 .fchip{font:inherit;font-size:14px;padding:6px 10px;border-radius:99px;border:1px solid var(--line);background:#fff;color:var(--sub);cursor:pointer;min-height:34px;-webkit-tap-highlight-color:transparent}
 .fchip[aria-pressed=true]{background:var(--c,#163656);border-color:var(--c,#163656);color:#fff;font-weight:700}
 .fchip[aria-pressed=true]::before{content:"✓";margin-right:2px}
+.years{display:flex;justify-content:center;gap:6px;margin-top:12px;flex-wrap:wrap}
+.ybtn{font:inherit;font-size:14px;padding:5px 12px;border-radius:99px;border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;cursor:pointer}
+.ybtn[aria-pressed=true]{background:#fff;color:var(--deep);font-weight:700;border-color:#fff}
+.badge{display:inline-block;font-size:11px;padding:0 6px;border-radius:99px;margin-left:4px;background:var(--gold);color:#3b2a00;font-weight:700;vertical-align:1px}
+.badge.act{background:#d9f0e0;color:var(--gfg)}
+.frozen{background:#fff7e6;border:1px solid #f0d9a8;color:#7a5a12;border-radius:14px;padding:10px 12px;font-size:13px;margin:0 0 12px}
+.cum{display:grid;grid-template-columns:1fr 4.2em;gap:8px;align-items:center;margin-top:6px;font-size:12px;color:var(--sub)}
+.x3 .row.wide{grid-template-columns:1fr 4.2em}.row.wide .nm{font-weight:700;font-size:15px;margin-bottom:2px}
+.pill.sm{font-size:12px;padding:1px 6px}
+details.raw{margin-top:10px;font-size:13px}details.raw summary{color:var(--sub);cursor:pointer}
+.kpi.lead{border:1.5px solid var(--gold)}
 .empty{background:#fff;border-radius:18px;padding:24px 16px;text-align:center;color:var(--sub)}
 .tab{flex:1;border:1px solid var(--line);background:#fff;color:var(--sub);font:inherit;font-weight:700;font-size:16px;padding:10px 0;border-radius:12px;cursor:pointer}
 .tab[aria-selected=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
@@ -74,6 +85,7 @@ footer a{color:var(--sub)}
     <h1>竹苗圈 擴大進度・兩年三倍</h1>
     <div style="font-size:14px;opacity:.9">男子部・女子部｜每月全國區長會後更新</div>
     <div class="rule"></div>
+    <div class="years" id="years" role="group" aria-label="年度"></div>
   </header>
   <div class="bar-top">
   <nav class="tabs" role="tablist">
@@ -94,9 +106,12 @@ footer a{color:var(--sub)}
 </div>
 <script id="data" type="application/json">{
  "title": "竹苗圈 擴大進度・兩年三倍",
- "data_date": "2026-11-29",
+ "generated_at": "2026-11-29 22:31",
  "checkpoint": "2027-05-31",
- "generated_at": "2026-11-29 22:19",
+ "plan_years": [
+  "2026",
+  "2027"
+ ],
  "items": [
   "個人資料卡",
   "御本尊",
@@ -108,683 +123,837 @@ footer a{color:var(--sub)}
   "竹縣區",
   "苗栗區"
  ],
- "depts": {
-  "ymd": {
-   "label": "男子部",
-   "expansion": [
+ "default_year": "2026",
+ "years": {
+  "2026": {
+   "status": "active",
+   "snapshots": [
     {
-     "name": "新竹區",
-     "items": [
-      {
-       "item": "個人資料卡",
-       "goal": 9,
-       "done": 7,
-       "rate": 77.8
+     "date": "2026-11-28",
+     "ymd": {
+      "expansion": {
+       "新竹區": {
+        "個人資料卡": {
+         "goal": 9,
+         "done": 7
+        },
+        "御本尊": {
+         "goal": 0,
+         "done": 1
+        },
+        "My創新": {
+         "goal": 23,
+         "done": 52
+        },
+        "實動會員": {
+         "goal": 127,
+         "done": 131
+        }
+       },
+       "竹縣區": {
+        "個人資料卡": {
+         "goal": 12,
+         "done": 14
+        },
+        "御本尊": {
+         "goal": 0,
+         "done": 2
+        },
+        "My創新": {
+         "goal": 25,
+         "done": 42
+        },
+        "實動會員": {
+         "goal": 146,
+         "done": 123
+        }
+       },
+       "苗栗區": {
+        "個人資料卡": {
+         "goal": 7,
+         "done": 1
+        },
+        "御本尊": {
+         "goal": 0,
+         "done": 0
+        },
+        "My創新": {
+         "goal": 30,
+         "done": 21
+        },
+        "實動會員": {
+         "goal": 43,
+         "done": 28
+        }
+       }
       },
-      {
-       "item": "御本尊",
-       "goal": 0,
-       "done": 1,
-       "rate": null
-      },
-      {
-       "item": "My創新",
-       "goal": 23,
-       "done": 52,
-       "rate": 226.1
-      },
-      {
-       "item": "實動會員",
-       "goal": 127,
-       "done": 131,
-       "rate": 103.1
-      }
-     ]
-    },
-    {
-     "name": "竹縣區",
-     "items": [
-      {
-       "item": "個人資料卡",
-       "goal": 12,
-       "done": 14,
-       "rate": 116.7
-      },
-      {
-       "item": "御本尊",
-       "goal": 0,
-       "done": 2,
-       "rate": null
-      },
-      {
-       "item": "My創新",
-       "goal": 25,
-       "done": 42,
-       "rate": 168.0
-      },
-      {
-       "item": "實動會員",
-       "goal": 146,
-       "done": 123,
-       "rate": 84.2
-      }
-     ]
-    },
-    {
-     "name": "苗栗區",
-     "items": [
-      {
-       "item": "個人資料卡",
-       "goal": 7,
-       "done": 1,
-       "rate": 14.3
-      },
-      {
-       "item": "御本尊",
-       "goal": 0,
-       "done": 0,
-       "rate": null
-      },
-      {
-       "item": "My創新",
-       "goal": 30,
-       "done": 21,
-       "rate": 70.0
-      },
-      {
-       "item": "實動會員",
-       "goal": 43,
-       "done": 28,
-       "rate": 65.1
-      }
-     ]
-    },
-    {
-     "name": "竹苗圈合計",
-     "items": [
-      {
-       "item": "個人資料卡",
-       "goal": 28,
-       "done": 22,
-       "rate": 78.6
-      },
-      {
-       "item": "御本尊",
-       "goal": 0,
-       "done": 3,
-       "rate": null
-      },
-      {
-       "item": "My創新",
-       "goal": 78,
-       "done": 115,
-       "rate": 147.4
-      },
-      {
-       "item": "實動會員",
-       "goal": 316,
-       "done": 282,
-       "rate": 89.2
-      }
-     ],
-     "total": true
-    }
-   ],
-   "x3": [
-    {
-     "name": "新竹區",
-     "goal": 18,
-     "done": 7,
-     "rate": 38.9,
-     "remain": 11,
-     "total": false
-    },
-    {
-     "name": "竹縣區",
-     "goal": 24,
-     "done": 14,
-     "rate": 58.3,
-     "remain": 10,
-     "total": false
-    },
-    {
-     "name": "苗栗區",
-     "goal": 16,
-     "done": 1,
-     "rate": 6.2,
-     "remain": 15,
-     "total": false
-    },
-    {
-     "name": "竹苗圈合計",
-     "goal": 58,
-     "done": 22,
-     "rate": 37.9,
-     "remain": 36,
-     "total": true
-    }
-   ],
-   "x3_updated": "2026/11/29 21:00",
-   "x3_url": "https://twsgiywd.github.io/2027-twsgi-goals/ymd.html"
-  },
-  "ywd": {
-   "label": "女子部",
-   "expansion": [
-    {
-     "name": "新竹區",
-     "items": [
-      {
-       "item": "個人資料卡",
-       "goal": 9,
-       "done": 1,
-       "rate": 11.1
-      },
-      {
-       "item": "御本尊",
-       "goal": 0,
-       "done": 0,
-       "rate": null
-      },
-      {
-       "item": "My創新",
-       "goal": 36,
-       "done": 31,
-       "rate": 86.1
-      },
-      {
-       "item": "實動會員",
-       "goal": 88,
-       "done": 81,
-       "rate": 92.0
-      }
-     ]
-    },
-    {
-     "name": "竹縣區",
-     "items": [
-      {
-       "item": "個人資料卡",
-       "goal": 6,
-       "done": 6,
-       "rate": 100.0
-      },
-      {
-       "item": "御本尊",
-       "goal": 0,
-       "done": 2,
-       "rate": null
-      },
-      {
-       "item": "My創新",
-       "goal": 8,
-       "done": 24,
-       "rate": 300.0
-      },
-      {
-       "item": "實動會員",
-       "goal": 146,
-       "done": 37,
-       "rate": 25.3
-      }
-     ]
-    },
-    {
-     "name": "苗栗區",
-     "items": [
-      {
-       "item": "個人資料卡",
-       "goal": 5,
-       "done": 1,
-       "rate": 20.0
-      },
-      {
-       "item": "御本尊",
-       "goal": 0,
-       "done": 0,
-       "rate": null
-      },
-      {
-       "item": "My創新",
-       "goal": 9,
-       "done": 18,
-       "rate": 200.0
-      },
-      {
-       "item": "實動會員",
-       "goal": 50,
-       "done": 9,
-       "rate": 18.0
-      }
-     ]
-    },
-    {
-     "name": "竹苗圈合計",
-     "items": [
-      {
-       "item": "個人資料卡",
-       "goal": 20,
-       "done": 8,
-       "rate": 40.0
-      },
-      {
-       "item": "御本尊",
-       "goal": 0,
-       "done": 2,
-       "rate": null
-      },
-      {
-       "item": "My創新",
-       "goal": 53,
-       "done": 73,
-       "rate": 137.7
-      },
-      {
-       "item": "實動會員",
-       "goal": 284,
-       "done": 127,
-       "rate": 44.7
-      }
-     ],
-     "total": true
-    }
-   ],
-   "x3": [
-    {
-     "name": "新竹區",
-     "goal": 18,
-     "done": 1,
-     "rate": 5.6,
-     "remain": 17,
-     "total": false
-    },
-    {
-     "name": "竹縣區",
-     "goal": 24,
-     "done": 6,
-     "rate": 25.0,
-     "remain": 18,
-     "total": false
-    },
-    {
-     "name": "苗栗區",
-     "goal": 16,
-     "done": 1,
-     "rate": 6.2,
-     "remain": 15,
-     "total": false
-    },
-    {
-     "name": "竹苗圈合計",
-     "goal": 58,
-     "done": 8,
-     "rate": 13.8,
-     "remain": 50,
-     "total": true
-    }
-   ],
-   "x3_updated": "2026/11/29 21:00",
-   "x3_url": "https://twsgiywd.github.io/2027-twsgi-goals/ywd.html"
-  }
- },
- "history": [
-  {
-   "date": "2026-11-28",
-   "ymd": {
-    "expansion": {
-     "新竹區": {
-      "個人資料卡": {
-       "goal": 9,
-       "done": 7
-      },
-      "御本尊": {
-       "goal": 0,
-       "done": 1
-      },
-      "My創新": {
-       "goal": 23,
-       "done": 52
-      },
-      "實動會員": {
-       "goal": 127,
-       "done": 131
-      }
+      "x3": null
      },
-     "竹縣區": {
-      "個人資料卡": {
-       "goal": 12,
-       "done": 14
+     "ywd": {
+      "expansion": {
+       "新竹區": {
+        "個人資料卡": {
+         "goal": 9,
+         "done": 1
+        },
+        "御本尊": {
+         "goal": 0,
+         "done": 0
+        },
+        "My創新": {
+         "goal": 36,
+         "done": 31
+        },
+        "實動會員": {
+         "goal": 88,
+         "done": 81
+        }
+       },
+       "竹縣區": {
+        "個人資料卡": {
+         "goal": 6,
+         "done": 6
+        },
+        "御本尊": {
+         "goal": 0,
+         "done": 2
+        },
+        "My創新": {
+         "goal": 8,
+         "done": 24
+        },
+        "實動會員": {
+         "goal": 146,
+         "done": 37
+        }
+       },
+       "苗栗區": {
+        "個人資料卡": {
+         "goal": 5,
+         "done": 1
+        },
+        "御本尊": {
+         "goal": 0,
+         "done": 0
+        },
+        "My創新": {
+         "goal": 9,
+         "done": 18
+        },
+        "實動會員": {
+         "goal": 50,
+         "done": 9
+        }
+       }
       },
-      "御本尊": {
-       "goal": 0,
-       "done": 2
-      },
-      "My創新": {
-       "goal": 25,
-       "done": 42
-      },
-      "實動會員": {
-       "goal": 146,
-       "done": 123
-      }
-     },
-     "苗栗區": {
-      "個人資料卡": {
-       "goal": 7,
-       "done": 1
-      },
-      "御本尊": {
-       "goal": 0,
-       "done": 0
-      },
-      "My創新": {
-       "goal": 30,
-       "done": 21
-      },
-      "實動會員": {
-       "goal": 43,
-       "done": 28
-      }
+      "x3": null
      }
     },
-    "x3": null
-   },
-   "ywd": {
-    "expansion": {
-     "新竹區": {
-      "個人資料卡": {
-       "goal": 9,
-       "done": 1
+    {
+     "date": "2026-11-29",
+     "ymd": {
+      "expansion": {
+       "新竹區": {
+        "個人資料卡": {
+         "goal": 9,
+         "done": 7
+        },
+        "御本尊": {
+         "goal": 0,
+         "done": 1
+        },
+        "My創新": {
+         "goal": 23,
+         "done": 52
+        },
+        "實動會員": {
+         "goal": 127,
+         "done": 131
+        }
+       },
+       "竹縣區": {
+        "個人資料卡": {
+         "goal": 12,
+         "done": 14
+        },
+        "御本尊": {
+         "goal": 0,
+         "done": 2
+        },
+        "My創新": {
+         "goal": 25,
+         "done": 42
+        },
+        "實動會員": {
+         "goal": 146,
+         "done": 123
+        }
+       },
+       "苗栗區": {
+        "個人資料卡": {
+         "goal": 7,
+         "done": 1
+        },
+        "御本尊": {
+         "goal": 0,
+         "done": 0
+        },
+        "My創新": {
+         "goal": 30,
+         "done": 21
+        },
+        "實動會員": {
+         "goal": 43,
+         "done": 28
+        }
+       }
       },
-      "御本尊": {
-       "goal": 0,
-       "done": 0
-      },
-      "My創新": {
-       "goal": 36,
-       "done": 31
-      },
-      "實動會員": {
-       "goal": 88,
-       "done": 81
+      "x3": {
+       "新竹區": {
+        "goal3x": 18,
+        "prior": 0,
+        "by_year": {
+         "2026": 7
+        }
+       },
+       "竹縣區": {
+        "goal3x": 24,
+        "prior": 0,
+        "by_year": {
+         "2026": 14
+        }
+       },
+       "苗栗區": {
+        "goal3x": 16,
+        "prior": 0,
+        "by_year": {
+         "2026": 1
+        }
+       },
+       "竹苗圈合計": {
+        "goal3x": 58,
+        "prior": 0,
+        "by_year": {
+         "2026": 22
+        }
+       }
       }
      },
-     "竹縣區": {
-      "個人資料卡": {
-       "goal": 6,
-       "done": 6
+     "ywd": {
+      "expansion": {
+       "新竹區": {
+        "個人資料卡": {
+         "goal": 9,
+         "done": 1
+        },
+        "御本尊": {
+         "goal": 0,
+         "done": 0
+        },
+        "My創新": {
+         "goal": 36,
+         "done": 31
+        },
+        "實動會員": {
+         "goal": 88,
+         "done": 81
+        }
+       },
+       "竹縣區": {
+        "個人資料卡": {
+         "goal": 6,
+         "done": 6
+        },
+        "御本尊": {
+         "goal": 0,
+         "done": 2
+        },
+        "My創新": {
+         "goal": 8,
+         "done": 24
+        },
+        "實動會員": {
+         "goal": 146,
+         "done": 37
+        }
+       },
+       "苗栗區": {
+        "個人資料卡": {
+         "goal": 5,
+         "done": 1
+        },
+        "御本尊": {
+         "goal": 0,
+         "done": 0
+        },
+        "My創新": {
+         "goal": 9,
+         "done": 18
+        },
+        "實動會員": {
+         "goal": 50,
+         "done": 9
+        }
+       }
       },
-      "御本尊": {
-       "goal": 0,
-       "done": 2
-      },
-      "My創新": {
-       "goal": 8,
-       "done": 24
-      },
-      "實動會員": {
-       "goal": 146,
-       "done": 37
-      }
-     },
-     "苗栗區": {
-      "個人資料卡": {
-       "goal": 5,
-       "done": 1
-      },
-      "御本尊": {
-       "goal": 0,
-       "done": 0
-      },
-      "My創新": {
-       "goal": 9,
-       "done": 18
-      },
-      "實動會員": {
-       "goal": 50,
-       "done": 9
+      "x3": {
+       "新竹區": {
+        "goal3x": 18,
+        "prior": 0,
+        "by_year": {
+         "2026": 1
+        }
+       },
+       "竹縣區": {
+        "goal3x": 24,
+        "prior": 0,
+        "by_year": {
+         "2026": 6
+        }
+       },
+       "苗栗區": {
+        "goal3x": 16,
+        "prior": 0,
+        "by_year": {
+         "2026": 1
+        }
+       },
+       "竹苗圈合計": {
+        "goal3x": 58,
+        "prior": 0,
+        "by_year": {
+         "2026": 8
+        }
+       }
       }
      }
+    }
+   ],
+   "current": {
+    "data_date": "2026-11-29",
+    "depts": {
+     "ymd": {
+      "label": "男子部",
+      "expansion": [
+       {
+        "name": "新竹區",
+        "items": [
+         {
+          "item": "個人資料卡",
+          "goal": 9,
+          "done": 7,
+          "rate": 77.8
+         },
+         {
+          "item": "御本尊",
+          "goal": 0,
+          "done": 1,
+          "rate": null
+         },
+         {
+          "item": "My創新",
+          "goal": 23,
+          "done": 52,
+          "rate": 226.1
+         },
+         {
+          "item": "實動會員",
+          "goal": 127,
+          "done": 131,
+          "rate": 103.1
+         }
+        ]
+       },
+       {
+        "name": "竹縣區",
+        "items": [
+         {
+          "item": "個人資料卡",
+          "goal": 12,
+          "done": 14,
+          "rate": 116.7
+         },
+         {
+          "item": "御本尊",
+          "goal": 0,
+          "done": 2,
+          "rate": null
+         },
+         {
+          "item": "My創新",
+          "goal": 25,
+          "done": 42,
+          "rate": 168.0
+         },
+         {
+          "item": "實動會員",
+          "goal": 146,
+          "done": 123,
+          "rate": 84.2
+         }
+        ]
+       },
+       {
+        "name": "苗栗區",
+        "items": [
+         {
+          "item": "個人資料卡",
+          "goal": 7,
+          "done": 1,
+          "rate": 14.3
+         },
+         {
+          "item": "御本尊",
+          "goal": 0,
+          "done": 0,
+          "rate": null
+         },
+         {
+          "item": "My創新",
+          "goal": 30,
+          "done": 21,
+          "rate": 70.0
+         },
+         {
+          "item": "實動會員",
+          "goal": 43,
+          "done": 28,
+          "rate": 65.1
+         }
+        ]
+       },
+       {
+        "name": "竹苗圈合計",
+        "items": [
+         {
+          "item": "個人資料卡",
+          "goal": 28,
+          "done": 22,
+          "rate": 78.6
+         },
+         {
+          "item": "御本尊",
+          "goal": 0,
+          "done": 3,
+          "rate": null
+         },
+         {
+          "item": "My創新",
+          "goal": 78,
+          "done": 115,
+          "rate": 147.4
+         },
+         {
+          "item": "實動會員",
+          "goal": 316,
+          "done": 282,
+          "rate": 89.2
+         }
+        ],
+        "total": true
+       }
+      ],
+      "x3": [
+       {
+        "name": "新竹區",
+        "total": false,
+        "goal3x": 18,
+        "prior": 0,
+        "ygoal": 18,
+        "ydone": 7,
+        "yrate": 38.9,
+        "remain": 11,
+        "cum": 7,
+        "crate": 38.9,
+        "raw": {
+         "兩年三倍 目標": "18",
+         "2026 達成": "7",
+         "達成率": "38.9%",
+         "還差": "11"
+        }
+       },
+       {
+        "name": "竹縣區",
+        "total": false,
+        "goal3x": 24,
+        "prior": 0,
+        "ygoal": 24,
+        "ydone": 14,
+        "yrate": 58.3,
+        "remain": 10,
+        "cum": 14,
+        "crate": 58.3,
+        "raw": {
+         "兩年三倍 目標": "24",
+         "2026 達成": "14",
+         "達成率": "58.3%",
+         "還差": "10"
+        }
+       },
+       {
+        "name": "苗栗區",
+        "total": false,
+        "goal3x": 16,
+        "prior": 0,
+        "ygoal": 16,
+        "ydone": 1,
+        "yrate": 6.2,
+        "remain": 15,
+        "cum": 1,
+        "crate": 6.2,
+        "raw": {
+         "兩年三倍 目標": "16",
+         "2026 達成": "1",
+         "達成率": "6.2%",
+         "還差": "15"
+        }
+       },
+       {
+        "name": "竹苗圈合計",
+        "total": true,
+        "goal3x": 58,
+        "prior": 0,
+        "ygoal": 58,
+        "ydone": 22,
+        "yrate": 37.9,
+        "remain": 36,
+        "cum": 22,
+        "crate": 37.9,
+        "raw": {
+         "兩年三倍 目標": "58",
+         "2026 達成": "22",
+         "達成率": "37.9%",
+         "還差": "36"
+        }
+       }
+      ],
+      "x3_headers": [
+       "圈／區",
+       "兩年三倍 目標",
+       "2026 達成",
+       "達成率",
+       "還差"
+      ],
+      "x3_updated": "2026/11/29 21:00",
+      "x3_url": "https://twsgiywd.github.io/2027-twsgi-goals/ymd.html"
+     },
+     "ywd": {
+      "label": "女子部",
+      "expansion": [
+       {
+        "name": "新竹區",
+        "items": [
+         {
+          "item": "個人資料卡",
+          "goal": 9,
+          "done": 1,
+          "rate": 11.1
+         },
+         {
+          "item": "御本尊",
+          "goal": 0,
+          "done": 0,
+          "rate": null
+         },
+         {
+          "item": "My創新",
+          "goal": 36,
+          "done": 31,
+          "rate": 86.1
+         },
+         {
+          "item": "實動會員",
+          "goal": 88,
+          "done": 81,
+          "rate": 92.0
+         }
+        ]
+       },
+       {
+        "name": "竹縣區",
+        "items": [
+         {
+          "item": "個人資料卡",
+          "goal": 6,
+          "done": 6,
+          "rate": 100.0
+         },
+         {
+          "item": "御本尊",
+          "goal": 0,
+          "done": 2,
+          "rate": null
+         },
+         {
+          "item": "My創新",
+          "goal": 8,
+          "done": 24,
+          "rate": 300.0
+         },
+         {
+          "item": "實動會員",
+          "goal": 146,
+          "done": 37,
+          "rate": 25.3
+         }
+        ]
+       },
+       {
+        "name": "苗栗區",
+        "items": [
+         {
+          "item": "個人資料卡",
+          "goal": 5,
+          "done": 1,
+          "rate": 20.0
+         },
+         {
+          "item": "御本尊",
+          "goal": 0,
+          "done": 0,
+          "rate": null
+         },
+         {
+          "item": "My創新",
+          "goal": 9,
+          "done": 18,
+          "rate": 200.0
+         },
+         {
+          "item": "實動會員",
+          "goal": 50,
+          "done": 9,
+          "rate": 18.0
+         }
+        ]
+       },
+       {
+        "name": "竹苗圈合計",
+        "items": [
+         {
+          "item": "個人資料卡",
+          "goal": 20,
+          "done": 8,
+          "rate": 40.0
+         },
+         {
+          "item": "御本尊",
+          "goal": 0,
+          "done": 2,
+          "rate": null
+         },
+         {
+          "item": "My創新",
+          "goal": 53,
+          "done": 73,
+          "rate": 137.7
+         },
+         {
+          "item": "實動會員",
+          "goal": 284,
+          "done": 127,
+          "rate": 44.7
+         }
+        ],
+        "total": true
+       }
+      ],
+      "x3": [
+       {
+        "name": "新竹區",
+        "total": false,
+        "goal3x": 18,
+        "prior": 0,
+        "ygoal": 18,
+        "ydone": 1,
+        "yrate": 5.6,
+        "remain": 17,
+        "cum": 1,
+        "crate": 5.6,
+        "raw": {
+         "兩年三倍 目標": "18",
+         "2026 達成": "1",
+         "達成率": "5.6%",
+         "還差": "17"
+        }
+       },
+       {
+        "name": "竹縣區",
+        "total": false,
+        "goal3x": 24,
+        "prior": 0,
+        "ygoal": 24,
+        "ydone": 6,
+        "yrate": 25.0,
+        "remain": 18,
+        "cum": 6,
+        "crate": 25.0,
+        "raw": {
+         "兩年三倍 目標": "24",
+         "2026 達成": "6",
+         "達成率": "25.0%",
+         "還差": "18"
+        }
+       },
+       {
+        "name": "苗栗區",
+        "total": false,
+        "goal3x": 16,
+        "prior": 0,
+        "ygoal": 16,
+        "ydone": 1,
+        "yrate": 6.2,
+        "remain": 15,
+        "cum": 1,
+        "crate": 6.2,
+        "raw": {
+         "兩年三倍 目標": "16",
+         "2026 達成": "1",
+         "達成率": "6.2%",
+         "還差": "15"
+        }
+       },
+       {
+        "name": "竹苗圈合計",
+        "total": true,
+        "goal3x": 58,
+        "prior": 0,
+        "ygoal": 58,
+        "ydone": 8,
+        "yrate": 13.8,
+        "remain": 50,
+        "cum": 8,
+        "crate": 13.8,
+        "raw": {
+         "兩年三倍 目標": "58",
+         "2026 達成": "8",
+         "達成率": "13.8%",
+         "還差": "50"
+        }
+       }
+      ],
+      "x3_headers": [
+       "圈／區",
+       "兩年三倍 目標",
+       "2026 達成",
+       "達成率",
+       "還差"
+      ],
+      "x3_updated": "2026/11/29 21:00",
+      "x3_url": "https://twsgiywd.github.io/2027-twsgi-goals/ywd.html"
+     }
     },
-    "x3": null
+    "x3_prior_source": {}
    }
-  },
-  {
-   "date": "2026-11-29",
-   "ymd": {
-    "expansion": {
-     "新竹區": {
-      "個人資料卡": {
-       "goal": 9,
-       "done": 7
-      },
-      "御本尊": {
-       "goal": 0,
-       "done": 1
-      },
-      "My創新": {
-       "goal": 23,
-       "done": 52
-      },
-      "實動會員": {
-       "goal": 127,
-       "done": 131
-      }
-     },
-     "竹縣區": {
-      "個人資料卡": {
-       "goal": 12,
-       "done": 14
-      },
-      "御本尊": {
-       "goal": 0,
-       "done": 2
-      },
-      "My創新": {
-       "goal": 25,
-       "done": 42
-      },
-      "實動會員": {
-       "goal": 146,
-       "done": 123
-      }
-     },
-     "苗栗區": {
-      "個人資料卡": {
-       "goal": 7,
-       "done": 1
-      },
-      "御本尊": {
-       "goal": 0,
-       "done": 0
-      },
-      "My創新": {
-       "goal": 30,
-       "done": 21
-      },
-      "實動會員": {
-       "goal": 43,
-       "done": 28
-      }
-     }
-    },
-    "x3": {
-     "新竹區": {
-      "goal": 18,
-      "done": 7
-     },
-     "竹縣區": {
-      "goal": 24,
-      "done": 14
-     },
-     "苗栗區": {
-      "goal": 16,
-      "done": 1
-     },
-     "竹苗圈合計": {
-      "goal": 58,
-      "done": 22
-     }
-    }
-   },
-   "ywd": {
-    "expansion": {
-     "新竹區": {
-      "個人資料卡": {
-       "goal": 9,
-       "done": 1
-      },
-      "御本尊": {
-       "goal": 0,
-       "done": 0
-      },
-      "My創新": {
-       "goal": 36,
-       "done": 31
-      },
-      "實動會員": {
-       "goal": 88,
-       "done": 81
-      }
-     },
-     "竹縣區": {
-      "個人資料卡": {
-       "goal": 6,
-       "done": 6
-      },
-      "御本尊": {
-       "goal": 0,
-       "done": 2
-      },
-      "My創新": {
-       "goal": 8,
-       "done": 24
-      },
-      "實動會員": {
-       "goal": 146,
-       "done": 37
-      }
-     },
-     "苗栗區": {
-      "個人資料卡": {
-       "goal": 5,
-       "done": 1
-      },
-      "御本尊": {
-       "goal": 0,
-       "done": 0
-      },
-      "My創新": {
-       "goal": 9,
-       "done": 18
-      },
-      "實動會員": {
-       "goal": 50,
-       "done": 9
-      }
-     }
-    },
-    "x3": {
-     "新竹區": {
-      "goal": 18,
-      "done": 1
-     },
-     "竹縣區": {
-      "goal": 24,
-      "done": 6
-     },
-     "苗栗區": {
-      "goal": 16,
-      "done": 1
-     },
-     "竹苗圈合計": {
-      "goal": 58,
-      "done": 8
-     }
-    }
-   }
   }
- ]
+ }
 }</script>
 <script>
 (function(){
 var D=JSON.parse(document.getElementById('data').textContent);
 var COL={"新竹區":["#1f4e7a","#e6eef6"],"竹縣區":["#2f786e","#e6f2ef"],"苗栗區":["#7a5030","#f4ece4"],"竹苗圈合計":["#163656","#e8ecf4"]};
-var CODE={hc:"新竹區",zx:"竹縣區",ml:"苗栗區",tot:"竹苗圈合計"},ORDER=["hc","zx","ml","tot"];
+var CODE={hc:"新竹區",zx:"竹縣區",ml:"苗栗區",tot:"竹苗圈合計"},ORDER=["hc","zx","ml","tot"],NAMES=ORDER.map(function(c){return CODE[c]});
+var YEARS=Object.keys(D.years).sort();
 function nm(c){return CODE[c]}
-function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function cls(r){return r==null?"na":r>=100?"g":r<50?"o":"m"}
 function pct(r){return r==null?"—":r.toFixed(1)+"%"}
-function rt(g,d){return g?Math.round(d/g*1000)/10:null}
+function rt(g,d){return g&&d!=null?Math.round(d/g*1000)/10:null}
 function md(s){var p=s.split("-");return (+p[1])+"/"+(+p[2])}
+function ymd(s){return s.replace(/-/g,"/")}
 function bar(r,mark){var w=r==null?0:Math.min(r,100),c=cls(r);return '<div class="bar'+(mark?' mark':'')+'"><i class="'+(c=="g"?"g-bar":c=="o"?"o-bar":"")+'" style="width:'+w+'%"></i></div>'}
-function prevSnap(){var h=D.history.filter(function(s){return s.date<D.data_date});return h.length?h[h.length-1]:null}
-/* state: tab k + selected region codes; kept in URL hash (#ymd&r=hc,zx) and localStorage */
-var st={k:"ymd",sel:ORDER.slice()};
+function chg(label,a,b){return '<li>'+label+'：'+a+' → '+b+' <span class="'+(b>a?'up':'down')+'">'+(b>a?'▲':'▼')+Math.abs(b-a)+'</span></li>'}
+/* state in hash: #ymd&y=2026&r=hc,zx ; regions also in localStorage */
+var st={k:"ymd",y:D.default_year,sel:ORDER.slice()};
 function readState(){
-  var h=location.hash.replace(/^#/,""),parts=h.split("&"),gotR=false;
-  parts.forEach(function(p){if(p=="ymd"||p=="ywd")st.k=p;if(p.indexOf("r=")==0){gotR=true;st.sel=p.slice(2).split(",").filter(function(c){return CODE[c]})}});
-  if(!gotR){try{var v=localStorage.getItem("zm_regions");if(v!==null)st.sel=v?v.split(",").filter(function(c){return CODE[c]}):[]}catch(e){}}
+  var gotR=false;st.k="ymd";st.y=D.default_year;
+  location.hash.replace(/^#/,"").split("&").forEach(function(p){
+    if(p=="ymd"||p=="ywd")st.k=p;
+    if(p.indexOf("y=")==0&&D.years[p.slice(2)])st.y=p.slice(2);
+    if(p.indexOf("r=")==0){gotR=true;st.sel=p.slice(2).split(",").filter(function(c){return CODE[c]})}});
+  if(!gotR){st.sel=ORDER.slice();try{var v=localStorage.getItem("zm_regions");if(v!==null)st.sel=v?v.split(",").filter(function(c){return CODE[c]}):[]}catch(e){}}
 }
 function writeState(){
-  var all=st.sel.length==ORDER.length,h="#"+st.k+(all?"":"&r="+st.sel.join(","));
+  var h="#"+st.k+(st.y!=D.default_year?"&y="+st.y:"")+(st.sel.length==ORDER.length?"":"&r="+st.sel.join(","));
   history.replaceState(null,"",h);try{localStorage.setItem("zm_regions",st.sel.join(","))}catch(e){}
 }
 function has(c){return st.sel.indexOf(c)>=0}
-/* aggregate for tiles/history: 圈合計 if selected, else sum of selected districts */
-function aggScope(){
-  if(has("tot"))return {label:"圈",dists:D.districts.slice(),circle:true};
-  var ds=ORDER.slice(0,3).filter(has).map(nm);
-  return {label:ds.map(function(x){return x.replace("區","")}).join("＋"),dists:ds,circle:false};
-}
+function shown(name){return has(ORDER[NAMES.indexOf(name)])}
+function scope(){if(has("tot"))return {label:"圈",dists:D.districts.slice(),circle:true};
+  var ds=ORDER.slice(0,3).filter(has).map(nm);return {label:ds.map(function(x){return x.replace("區","")}).join("＋"),dists:ds,circle:false}}
 function sumExp(exp,item,ds){var g=0,d=0;ds.forEach(function(x){var v=exp&&exp[x]&&exp[x][item];if(v){g+=v.goal;d+=v.done}});return {goal:g,done:d}}
-function sumX3(x3,sc){if(!x3)return null;if(sc.circle)return x3["竹苗圈合計"]||null;var g=0,d=0,ok=false;sc.dists.forEach(function(x){if(x3[x]){g+=x3[x].goal;d+=x3[x].done;ok=true}});return ok?{goal:g,done:d}:null}
-function chg(label,a,b){return '<li>'+label+'：'+a+' → '+b+' <span class="'+(b>a?'up':'down')+'">'+(b>a?'▲':'▼')+Math.abs(b-a)+'</span></li>'}
+function sumX3Rows(rows,sc){var pick=sc.circle?rows.filter(function(r){return r.total}):rows.filter(function(r){return !r.total&&sc.dists.indexOf(r.name)>=0});
+  var o={goal3x:0,prior:0,ygoal:0,ydone:0,cum:0,na:false};pick.forEach(function(r){o.goal3x+=r.goal3x||0;o.prior+=r.prior||0;o.ygoal+=r.ygoal||0;if(r.ydone==null)o.na=true;o.ydone+=r.ydone||0;o.cum+=r.cum||0});
+  if(o.na){o.ydone=null;o.cum=null}o.yrate=rt(o.ygoal,o.ydone);o.crate=rt(o.goal3x,o.cum);return o}
+function snapX3(x3,sc,Y){if(!x3)return null;var ns=sc.circle?["竹苗圈合計"]:sc.dists,g=0,d=0,ok=false;
+  ns.forEach(function(n){var v=x3[n];if(v&&v.by_year&&v.by_year[Y]!=null){g+=(v.goal3x||0)-(v.prior||0);d+=v.by_year[Y];ok=true}});return ok?{goal:g,done:d}:null}
+function kpi(label,r,sub,lead){return '<div class="kpi'+(lead?' lead':'')+'"><div class="k">'+label+'</div><div class="v"><span class="'+(r==null?'':r>=100?'up':r<50?'down':'')+'">'+pct(r)+'</span></div><div class="s">'+sub+'</div></div>'}
+function renderYears(){var h="";YEARS.forEach(function(y){var Y=D.years[y];h+='<button class="ybtn" data-y="'+y+'" aria-pressed="'+(y==st.y)+'">'+y+' 年度'+(Y.status=="frozen"?'<span class="badge">已結算</span>':(YEARS.length>1?'<span class="badge act">進行中</span>':''))+'</button>'});
+  var el=document.getElementById('years');el.innerHTML=h;el.querySelectorAll('.ybtn').forEach(function(b){b.onclick=function(){st.y=b.dataset.y;writeState();render()}})}
 function render(){
-  var k=st.k,P=D.depts[k],h="";
+  renderYears();
+  var Y=st.y,YD=D.years[Y],C=YD.current,k=st.k,P=C.depts[k],h="",first=(Y==D.plan_years[0]),plan=D.plan_years.indexOf(Y)>=0;
+  document.getElementById('eyebrow').textContent=Y+' 年度｜資料日期 '+ymd(C.data_date);
   document.querySelectorAll('.tab').forEach(function(b){b.setAttribute('aria-selected',b.dataset.k==k)});
   document.querySelectorAll('.fchip').forEach(function(b){var r=b.dataset.r;b.setAttribute('aria-pressed',r=="all"?st.sel.length==ORDER.length:has(r))});
-  if(!st.sel.length){document.getElementById('main').innerHTML='<div class="empty">請在上方至少選一區（或按「全部」）。</div>';return}
-  var sc=aggScope(),cur=D.history.filter(function(s){return s.date==D.data_date})[0];
-  // tiles
+  if(YD.status=="frozen")h+='<div class="frozen">🔒 '+Y+' 年度已結算'+(YD.frozen_at?'（'+esc(YD.frozen_at.slice(0,10).replace(/-/g,"/"))+'）':'')+'，以下為最終資料（'+ymd(C.data_date)+'），不再更新。</div>';
+  if(!st.sel.length){document.getElementById('main').innerHTML=h+'<div class="empty">請在上方至少選一區（或按「全部」）。</div>';return}
+  var sc=scope(),snaps=YD.snapshots,cur=snaps.filter(function(s){return s.date==C.data_date})[0]||snaps[snaps.length-1];
+  // tiles: 兩年三倍 first
   h+='<section class="summary">';
+  if(plan&&P.x3.length){var a=sumX3Rows(P.x3,sc);
+    if(first)h+=kpi(esc(sc.label)+'・兩年三倍',a.yrate,(a.ydone==null?'—':a.ydone)+' ／ 兩年三倍目標 '+a.ygoal,true)+'<div class="kpi lead"><div class="k">'+esc(sc.label)+'・兩年三倍還差</div><div class="v">'+(a.ydone==null?'—':Math.max(a.ygoal-a.ydone,0))+'</div><div class="s">累計 75% 檢核：2027/5 底</div></div>';
+    else h+=kpi(esc(sc.label)+'・'+Y+' 兩年三倍',a.yrate,(a.ydone==null?'—':a.ydone)+' ／ '+Y+' 目標 '+a.ygoal,true)+kpi(esc(sc.label)+'・兩年累計',a.crate,(a.cum==null?'—':a.cum)+' ／ 兩年三倍目標 '+a.goal3x,true)}
   D.items.forEach(function(it){var v=sumExp(cur[k].expansion,it,sc.dists),r=rt(v.goal,v.done);
     if(!v.goal){h+='<div class="kpi"><div class="k">'+esc(sc.label)+'・'+esc(it)+'</div><div class="v">'+v.done+'</div><div class="s">目標 0（以「—」計）</div></div>';return}
-    h+='<div class="kpi"><div class="k">'+esc(sc.label)+'・'+esc(it)+'</div><div class="v"><span class="'+(r>=100?'up':r<50?'down':'')+'">'+pct(r)+'</span></div><div class="s">'+v.done+' ／ 目標 '+v.goal+'</div></div>'});
+    h+=kpi(esc(sc.label)+'・'+esc(it),r,v.done+' ／ 目標 '+v.goal)});
   h+='</section>';
-  // A. expansion
-  h+='<section class="card"><h2>擴大進度（'+P.label+'）<span class="chip">資料 '+md(D.data_date)+'</span></h2>';
+  // A. 兩年三倍
+  if(plan&&P.x3.length){
+    var days=Math.round((new Date(D.checkpoint)-new Date(C.data_date))/864e5);
+    h+='<section class="card x3"><h2>兩年三倍（個人資料卡）<span class="chip">看板 '+esc(P.x3_updated)+'</span></h2>';
+    h+='<div class="note">'+(first?'達成率＝'+Y+' 達成 ÷ 兩年三倍目標（2026–2027）':Y+' 目標＝兩年三倍目標 − 前一年度結算達成；另列兩年累計 ÷ 兩年三倍目標')+'；金線為累計 75%，'+(days>0?'到 2027/5 底檢核還有 '+days+' 天':'5 月底檢核日已過')+'</div><div class="dist">';
+    P.x3.forEach(function(r){if(!shown(r.name))return;var c=COL[r.name],nd=r.ydone==null;
+      var rem=nd?'':r.remain===0?'<span class="remain ok">已達成</span>':'<span class="remain">還差 '+r.remain+'</span>';
+      var nmh=esc(r.name.replace("竹苗圈合計","圈合計"));
+      h+='<div class="row'+(r.total?' total':'')+(first?'':' wide')+'" style="border-left:5px solid '+c[0]+(r.total?';background:'+c[1]:'')+'">'+(first?'<div class="it" style="color:'+c[0]+';font-weight:700">'+nmh+'</div>':'')+'<div>'+(first?'':'<div class="nm" style="color:'+c[0]+'">'+nmh+'</div>');
+      if(first)h+='<div class="nums">'+Y+' 達成 <b>'+(nd?'—':r.ydone)+'</b> ／ 目標 '+r.ygoal+'　'+rem+'</div>'+bar(r.yrate,true);
+      else h+='<div class="nums">'+Y+' 達成 <b>'+(nd?'—':r.ydone)+'</b> ／ '+Y+' 目標 '+r.ygoal+'　'+rem+'</div><div class="nums" style="font-size:11px;color:var(--muted)">（兩年三倍目標 '+r.goal3x+' − '+D.plan_years[0]+' 結算達成 '+r.prior+'）</div>'+bar(r.yrate)
+        +'<div class="cum"><div>兩年累計 <b>'+(nd?'—':r.cum)+'</b> ／ 兩年三倍目標 '+r.goal3x+bar(r.crate,true)+'</div><div class="pill sm '+cls(r.crate)+'">'+pct(r.crate)+'</div></div>';
+      if(nd)h+='<div class="note">看板尚未提供 '+Y+' 年資料</div>';
+      h+='</div><div class="pill '+cls(r.yrate)+'">'+pct(r.yrate)+'</div></div>'});
+    h+='</div>';
+    if(P.x3_headers&&P.x3_headers.length){h+='<details class="raw"><summary>看板原始欄位</summary><div class="scroll"><table class="h"><tr>';
+      P.x3_headers.forEach(function(x){h+='<th>'+esc(x)+'</th>'});h+='</tr>';
+      P.x3.forEach(function(r){if(!shown(r.name))return;h+='<tr><td>'+esc(r.name)+'</td>';P.x3_headers.slice(1).forEach(function(x){h+='<td>'+esc(r.raw[x])+'</td>'});h+='</tr>'});
+      h+='</table></div></details>'}
+    h+='</section>'}
+  // B. 擴大進度
+  h+='<section class="card"><h2>'+Y+' 擴大進度（'+P.label+'）<span class="chip">資料 '+md(C.data_date)+'</span></h2>';
   h+='<div class="note">各區為「'+P.label+'・區合計」；實動會員取自「彈性目標_其他_手動輸入（實動會員數）」；目標為 0 時比例以「—」標示</div>';
-  P.expansion.forEach(function(d){if(st.sel.indexOf(ORDER[Object.values(CODE).indexOf(d.name)])<0)return;var c=COL[d.name];
+  P.expansion.forEach(function(d){if(!shown(d.name))return;var c=COL[d.name];
     h+='<div class="dist'+(d.total?' total':'')+'"><div class="dh" style="border-color:'+c[0]+';background:'+c[1]+';color:'+c[0]+'">'+esc(d.name)+'</div>';
     d.items.forEach(function(i){h+='<div class="row"><div class="it">'+esc(i.item)+'</div><div><div class="nums">達成 <b>'+i.done+'</b> ／ 目標 '+i.goal+'</div>'+bar(i.rate)+'</div><div class="pill '+cls(i.rate)+'">'+pct(i.rate)+'</div></div>'});
     h+='</div>'});
   h+='<div class="legend"><span style="--c:#16703a">達成 100% 以上</span><span style="--c:#1f4e7a">50%～未滿 100%</span><span style="--c:#b0480c">未滿 50%</span></div></section>';
-  // B. 3x
-  var days=Math.round((new Date(D.checkpoint)-new Date(D.data_date))/864e5);
-  h+='<section class="card x3"><h2>兩年三倍（個人資料卡）<span class="chip">看板 '+esc(P.x3_updated)+'</span></h2>';
-  h+='<div class="note">達成率＝2026 達成 ÷ 兩年三倍目標（到 2027 年底完成）；金線為 75%，'+(days>0?'到 2027/5 底檢核還有 '+days+' 天':'5 月底檢核日已過')+'</div><div class="dist">';
-  P.x3.forEach(function(r){if(st.sel.indexOf(ORDER[Object.values(CODE).indexOf(r.name)])<0)return;var c=COL[r.name];var rem=r.remain==="已達成"?'<span class="remain ok">已達成</span>':'<span class="remain">還差 '+r.remain+'</span>';
-    h+='<div class="row'+(r.total?' total':'')+'" style="border-left:5px solid '+c[0]+(r.total?';background:'+c[1]:'')+'"><div class="it" style="color:'+c[0]+';font-weight:700">'+esc(r.name.replace("竹苗圈合計","圈合計"))+'</div><div><div class="nums">2026 達成 <b>'+r.done+'</b> ／ 目標 '+r.goal+'　'+rem+'</div>'+bar(r.rate,true)+'</div><div class="pill '+cls(r.rate)+'">'+pct(r.rate)+'</div></div>'});
-  h+='</div></section>';
-  // C. history (filtered)
-  var prev=prevSnap();
-  h+='<section class="card"><h2>變化與歷史</h2>';
-  if(prev&&cur){var ch=[];
+  // C. history (within year)
+  var ci=snaps.indexOf(cur),prev=ci>0?snaps[ci-1]:null;
+  h+='<section class="card"><h2>'+Y+' 變化與歷史</h2>';
+  if(prev){var ch=[];
     ORDER.slice(0,3).filter(has).map(nm).forEach(function(x){D.items.forEach(function(it){var a=prev[k].expansion[x]&&prev[k].expansion[x][it],b=cur[k].expansion[x][it];if(a&&b&&a.done!=b.done)ch.push(chg(x+'・'+it,a.done,b.done))})});
     if(has("tot"))D.items.forEach(function(it){var a=sumExp(prev[k].expansion,it,D.districts),b=sumExp(cur[k].expansion,it,D.districts);if(a.done!=b.done)ch.push(chg('圈合計・'+it,a.done,b.done))});
-    if(prev[k].x3&&cur[k].x3)st.sel.map(nm).forEach(function(x){var a=prev[k].x3[x],b=cur[k].x3[x];if(a&&b&&a.done!=b.done)ch.push(chg('兩年三倍・'+x.replace("竹苗圈合計","圈合計"),a.done,b.done))});
+    if(prev[k].x3&&cur[k].x3)st.sel.map(nm).forEach(function(x){var a=prev[k].x3[x],b=cur[k].x3[x];if(a&&b&&a.by_year[Y]!=null&&b.by_year[Y]!=null&&a.by_year[Y]!=b.by_year[Y])ch.push(chg('兩年三倍・'+x.replace("竹苗圈合計","圈合計"),a.by_year[Y],b.by_year[Y]))});
     h+='<div class="note">與上次資料（'+md(prev.date)+'）相比（已選的區）：</div>'+(ch.length?'<ul class="chg">'+ch.join('')+'</ul>':'<div style="font-size:14px">已選的區，達成數都沒有變動。</div>');
   }else{h+='<div class="note">之後每月更新時，這裡會顯示和上個月相比的變化。</div>'}
-  h+='<div class="note" style="margin-top:12px">'+esc(sc.circle?'圈合計':sc.label+' 合計')+'・歷次資料（達成／目標）</div><div class="scroll"><table class="h"><tr><th>資料日期</th>';
-  D.items.forEach(function(it){h+='<th>'+it+'</th>'});h+='<th>兩年三倍</th></tr>';
-  D.history.slice().reverse().forEach(function(s){h+='<tr><td>'+s.date.replace(/-/g,'/')+'</td>';
-    D.items.forEach(function(it){var v=sumExp(s[k].expansion,it,sc.dists);h+='<td>'+v.done+'／'+v.goal+'</td>'});
-    var x=sumX3(s[k].x3,sc);h+='<td>'+(x?x.done+'／'+x.goal:'—')+'</td></tr>'});
+  h+='<div class="note" style="margin-top:12px">'+esc(sc.circle?'圈合計':sc.label+' 合計')+'・歷次資料（達成／目標）</div><div class="scroll"><table class="h"><tr><th>資料日期</th>'+(plan?'<th>兩年三倍</th>':'');
+  D.items.forEach(function(it){h+='<th>'+it+'</th>'});h+='</tr>';
+  snaps.slice().reverse().forEach(function(s){h+='<tr><td>'+ymd(s.date)+'</td>';
+    if(plan){var x=snapX3(s[k].x3,sc,Y);h+='<td>'+(x?x.done+'／'+x.goal:'—')+'</td>'}
+    D.items.forEach(function(it){var v=sumExp(s[k].expansion,it,sc.dists);h+='<td>'+v.done+'／'+v.goal+'</td>'});h+='</tr>'});
   h+='</table></div></section>';
   document.getElementById('main').innerHTML=h;
+  document.getElementById('foot').innerHTML='資料來源：統監系統 '+Y+' 年度目標達成進度表（'+md(C.data_date)+' 匯出，各區男子部／女子部區合計）<br>兩年三倍達成看板：<a href="'+C.depts.ymd.x3_url+'" rel="noopener">男子部</a>（'+esc(C.depts.ymd.x3_updated)+'）・<a href="'+C.depts.ywd.x3_url+'" rel="noopener">女子部</a>（'+esc(C.depts.ywd.x3_updated)+'）<br>僅呈現統計數字，不含個人資料｜頁面產生 '+esc(D.generated_at)+'（台北時間）';
 }
-document.getElementById('eyebrow').textContent='資料日期 '+D.data_date.replace(/-/g,'/');
-document.getElementById('foot').innerHTML='資料來源：統監系統 2026 年度目標達成進度表（'+md(D.data_date)+' 匯出，各區男子部／女子部區合計）<br>兩年三倍達成看板：<a href="'+D.depts.ymd.x3_url+'" rel="noopener">男子部</a>（'+esc(D.depts.ymd.x3_updated)+'）・<a href="'+D.depts.ywd.x3_url+'" rel="noopener">女子部</a>（'+esc(D.depts.ywd.x3_updated)+'）<br>僅呈現統計數字，不含個人資料｜頁面產生 '+esc(D.generated_at)+'（台北時間）';
 readState();
 document.querySelectorAll('.tab').forEach(function(b){b.onclick=function(){st.k=b.dataset.k;writeState();render()}});
 document.querySelectorAll('.fchip').forEach(function(b){b.onclick=function(){var r=b.dataset.r;

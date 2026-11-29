@@ -1,8 +1,11 @@
 {
  "title": "竹苗圈 擴大進度・兩年三倍",
- "data_date": "2026-11-29",
+ "generated_at": "2026-11-29 22:31",
  "checkpoint": "2027-05-31",
- "generated_at": "2026-11-29 22:19",
+ "plan_years": [
+  "2026",
+  "2027"
+ ],
  "items": [
   "個人資料卡",
   "御本尊",
@@ -14,600 +17,728 @@
   "竹縣區",
   "苗栗區"
  ],
- "depts": {
-  "ymd": {
-   "label": "男子部",
-   "expansion": [
+ "default_year": "2026",
+ "years": {
+  "2026": {
+   "status": "active",
+   "snapshots": [
     {
-     "name": "新竹區",
-     "items": [
-      {
-       "item": "個人資料卡",
-       "goal": 9,
-       "done": 7,
-       "rate": 77.8
+     "date": "2026-11-28",
+     "ymd": {
+      "expansion": {
+       "新竹區": {
+        "個人資料卡": {
+         "goal": 9,
+         "done": 7
+        },
+        "御本尊": {
+         "goal": 0,
+         "done": 1
+        },
+        "My創新": {
+         "goal": 23,
+         "done": 52
+        },
+        "實動會員": {
+         "goal": 127,
+         "done": 131
+        }
+       },
+       "竹縣區": {
+        "個人資料卡": {
+         "goal": 12,
+         "done": 14
+        },
+        "御本尊": {
+         "goal": 0,
+         "done": 2
+        },
+        "My創新": {
+         "goal": 25,
+         "done": 42
+        },
+        "實動會員": {
+         "goal": 146,
+         "done": 123
+        }
+       },
+       "苗栗區": {
+        "個人資料卡": {
+         "goal": 7,
+         "done": 1
+        },
+        "御本尊": {
+         "goal": 0,
+         "done": 0
+        },
+        "My創新": {
+         "goal": 30,
+         "done": 21
+        },
+        "實動會員": {
+         "goal": 43,
+         "done": 28
+        }
+       }
       },
-      {
-       "item": "御本尊",
-       "goal": 0,
-       "done": 1,
-       "rate": null
-      },
-      {
-       "item": "My創新",
-       "goal": 23,
-       "done": 52,
-       "rate": 226.1
-      },
-      {
-       "item": "實動會員",
-       "goal": 127,
-       "done": 131,
-       "rate": 103.1
-      }
-     ]
-    },
-    {
-     "name": "竹縣區",
-     "items": [
-      {
-       "item": "個人資料卡",
-       "goal": 12,
-       "done": 14,
-       "rate": 116.7
-      },
-      {
-       "item": "御本尊",
-       "goal": 0,
-       "done": 2,
-       "rate": null
-      },
-      {
-       "item": "My創新",
-       "goal": 25,
-       "done": 42,
-       "rate": 168.0
-      },
-      {
-       "item": "實動會員",
-       "goal": 146,
-       "done": 123,
-       "rate": 84.2
-      }
-     ]
-    },
-    {
-     "name": "苗栗區",
-     "items": [
-      {
-       "item": "個人資料卡",
-       "goal": 7,
-       "done": 1,
-       "rate": 14.3
-      },
-      {
-       "item": "御本尊",
-       "goal": 0,
-       "done": 0,
-       "rate": null
-      },
-      {
-       "item": "My創新",
-       "goal": 30,
-       "done": 21,
-       "rate": 70.0
-      },
-      {
-       "item": "實動會員",
-       "goal": 43,
-       "done": 28,
-       "rate": 65.1
-      }
-     ]
-    },
-    {
-     "name": "竹苗圈合計",
-     "items": [
-      {
-       "item": "個人資料卡",
-       "goal": 28,
-       "done": 22,
-       "rate": 78.6
-      },
-      {
-       "item": "御本尊",
-       "goal": 0,
-       "done": 3,
-       "rate": null
-      },
-      {
-       "item": "My創新",
-       "goal": 78,
-       "done": 115,
-       "rate": 147.4
-      },
-      {
-       "item": "實動會員",
-       "goal": 316,
-       "done": 282,
-       "rate": 89.2
-      }
-     ],
-     "total": true
-    }
-   ],
-   "x3": [
-    {
-     "name": "新竹區",
-     "goal": 18,
-     "done": 7,
-     "rate": 38.9,
-     "remain": 11,
-     "total": false
-    },
-    {
-     "name": "竹縣區",
-     "goal": 24,
-     "done": 14,
-     "rate": 58.3,
-     "remain": 10,
-     "total": false
-    },
-    {
-     "name": "苗栗區",
-     "goal": 16,
-     "done": 1,
-     "rate": 6.2,
-     "remain": 15,
-     "total": false
-    },
-    {
-     "name": "竹苗圈合計",
-     "goal": 58,
-     "done": 22,
-     "rate": 37.9,
-     "remain": 36,
-     "total": true
-    }
-   ],
-   "x3_updated": "2026/11/29 21:00",
-   "x3_url": "https://twsgiywd.github.io/2027-twsgi-goals/ymd.html"
-  },
-  "ywd": {
-   "label": "女子部",
-   "expansion": [
-    {
-     "name": "新竹區",
-     "items": [
-      {
-       "item": "個人資料卡",
-       "goal": 9,
-       "done": 1,
-       "rate": 11.1
-      },
-      {
-       "item": "御本尊",
-       "goal": 0,
-       "done": 0,
-       "rate": null
-      },
-      {
-       "item": "My創新",
-       "goal": 36,
-       "done": 31,
-       "rate": 86.1
-      },
-      {
-       "item": "實動會員",
-       "goal": 88,
-       "done": 81,
-       "rate": 92.0
-      }
-     ]
-    },
-    {
-     "name": "竹縣區",
-     "items": [
-      {
-       "item": "個人資料卡",
-       "goal": 6,
-       "done": 6,
-       "rate": 100.0
-      },
-      {
-       "item": "御本尊",
-       "goal": 0,
-       "done": 2,
-       "rate": null
-      },
-      {
-       "item": "My創新",
-       "goal": 8,
-       "done": 24,
-       "rate": 300.0
-      },
-      {
-       "item": "實動會員",
-       "goal": 146,
-       "done": 37,
-       "rate": 25.3
-      }
-     ]
-    },
-    {
-     "name": "苗栗區",
-     "items": [
-      {
-       "item": "個人資料卡",
-       "goal": 5,
-       "done": 1,
-       "rate": 20.0
-      },
-      {
-       "item": "御本尊",
-       "goal": 0,
-       "done": 0,
-       "rate": null
-      },
-      {
-       "item": "My創新",
-       "goal": 9,
-       "done": 18,
-       "rate": 200.0
-      },
-      {
-       "item": "實動會員",
-       "goal": 50,
-       "done": 9,
-       "rate": 18.0
-      }
-     ]
-    },
-    {
-     "name": "竹苗圈合計",
-     "items": [
-      {
-       "item": "個人資料卡",
-       "goal": 20,
-       "done": 8,
-       "rate": 40.0
-      },
-      {
-       "item": "御本尊",
-       "goal": 0,
-       "done": 2,
-       "rate": null
-      },
-      {
-       "item": "My創新",
-       "goal": 53,
-       "done": 73,
-       "rate": 137.7
-      },
-      {
-       "item": "實動會員",
-       "goal": 284,
-       "done": 127,
-       "rate": 44.7
-      }
-     ],
-     "total": true
-    }
-   ],
-   "x3": [
-    {
-     "name": "新竹區",
-     "goal": 18,
-     "done": 1,
-     "rate": 5.6,
-     "remain": 17,
-     "total": false
-    },
-    {
-     "name": "竹縣區",
-     "goal": 24,
-     "done": 6,
-     "rate": 25.0,
-     "remain": 18,
-     "total": false
-    },
-    {
-     "name": "苗栗區",
-     "goal": 16,
-     "done": 1,
-     "rate": 6.2,
-     "remain": 15,
-     "total": false
-    },
-    {
-     "name": "竹苗圈合計",
-     "goal": 58,
-     "done": 8,
-     "rate": 13.8,
-     "remain": 50,
-     "total": true
-    }
-   ],
-   "x3_updated": "2026/11/29 21:00",
-   "x3_url": "https://twsgiywd.github.io/2027-twsgi-goals/ywd.html"
-  }
- },
- "history": [
-  {
-   "date": "2026-11-28",
-   "ymd": {
-    "expansion": {
-     "新竹區": {
-      "個人資料卡": {
-       "goal": 9,
-       "done": 7
-      },
-      "御本尊": {
-       "goal": 0,
-       "done": 1
-      },
-      "My創新": {
-       "goal": 23,
-       "done": 52
-      },
-      "實動會員": {
-       "goal": 127,
-       "done": 131
-      }
+      "x3": null
      },
-     "竹縣區": {
-      "個人資料卡": {
-       "goal": 12,
-       "done": 14
+     "ywd": {
+      "expansion": {
+       "新竹區": {
+        "個人資料卡": {
+         "goal": 9,
+         "done": 1
+        },
+        "御本尊": {
+         "goal": 0,
+         "done": 0
+        },
+        "My創新": {
+         "goal": 36,
+         "done": 31
+        },
+        "實動會員": {
+         "goal": 88,
+         "done": 81
+        }
+       },
+       "竹縣區": {
+        "個人資料卡": {
+         "goal": 6,
+         "done": 6
+        },
+        "御本尊": {
+         "goal": 0,
+         "done": 2
+        },
+        "My創新": {
+         "goal": 8,
+         "done": 24
+        },
+        "實動會員": {
+         "goal": 146,
+         "done": 37
+        }
+       },
+       "苗栗區": {
+        "個人資料卡": {
+         "goal": 5,
+         "done": 1
+        },
+        "御本尊": {
+         "goal": 0,
+         "done": 0
+        },
+        "My創新": {
+         "goal": 9,
+         "done": 18
+        },
+        "實動會員": {
+         "goal": 50,
+         "done": 9
+        }
+       }
       },
-      "御本尊": {
-       "goal": 0,
-       "done": 2
-      },
-      "My創新": {
-       "goal": 25,
-       "done": 42
-      },
-      "實動會員": {
-       "goal": 146,
-       "done": 123
-      }
-     },
-     "苗栗區": {
-      "個人資料卡": {
-       "goal": 7,
-       "done": 1
-      },
-      "御本尊": {
-       "goal": 0,
-       "done": 0
-      },
-      "My創新": {
-       "goal": 30,
-       "done": 21
-      },
-      "實動會員": {
-       "goal": 43,
-       "done": 28
-      }
+      "x3": null
      }
     },
-    "x3": null
-   },
-   "ywd": {
-    "expansion": {
-     "新竹區": {
-      "個人資料卡": {
-       "goal": 9,
-       "done": 1
+    {
+     "date": "2026-11-29",
+     "ymd": {
+      "expansion": {
+       "新竹區": {
+        "個人資料卡": {
+         "goal": 9,
+         "done": 7
+        },
+        "御本尊": {
+         "goal": 0,
+         "done": 1
+        },
+        "My創新": {
+         "goal": 23,
+         "done": 52
+        },
+        "實動會員": {
+         "goal": 127,
+         "done": 131
+        }
+       },
+       "竹縣區": {
+        "個人資料卡": {
+         "goal": 12,
+         "done": 14
+        },
+        "御本尊": {
+         "goal": 0,
+         "done": 2
+        },
+        "My創新": {
+         "goal": 25,
+         "done": 42
+        },
+        "實動會員": {
+         "goal": 146,
+         "done": 123
+        }
+       },
+       "苗栗區": {
+        "個人資料卡": {
+         "goal": 7,
+         "done": 1
+        },
+        "御本尊": {
+         "goal": 0,
+         "done": 0
+        },
+        "My創新": {
+         "goal": 30,
+         "done": 21
+        },
+        "實動會員": {
+         "goal": 43,
+         "done": 28
+        }
+       }
       },
-      "御本尊": {
-       "goal": 0,
-       "done": 0
-      },
-      "My創新": {
-       "goal": 36,
-       "done": 31
-      },
-      "實動會員": {
-       "goal": 88,
-       "done": 81
+      "x3": {
+       "新竹區": {
+        "goal3x": 18,
+        "prior": 0,
+        "by_year": {
+         "2026": 7
+        }
+       },
+       "竹縣區": {
+        "goal3x": 24,
+        "prior": 0,
+        "by_year": {
+         "2026": 14
+        }
+       },
+       "苗栗區": {
+        "goal3x": 16,
+        "prior": 0,
+        "by_year": {
+         "2026": 1
+        }
+       },
+       "竹苗圈合計": {
+        "goal3x": 58,
+        "prior": 0,
+        "by_year": {
+         "2026": 22
+        }
+       }
       }
      },
-     "竹縣區": {
-      "個人資料卡": {
-       "goal": 6,
-       "done": 6
+     "ywd": {
+      "expansion": {
+       "新竹區": {
+        "個人資料卡": {
+         "goal": 9,
+         "done": 1
+        },
+        "御本尊": {
+         "goal": 0,
+         "done": 0
+        },
+        "My創新": {
+         "goal": 36,
+         "done": 31
+        },
+        "實動會員": {
+         "goal": 88,
+         "done": 81
+        }
+       },
+       "竹縣區": {
+        "個人資料卡": {
+         "goal": 6,
+         "done": 6
+        },
+        "御本尊": {
+         "goal": 0,
+         "done": 2
+        },
+        "My創新": {
+         "goal": 8,
+         "done": 24
+        },
+        "實動會員": {
+         "goal": 146,
+         "done": 37
+        }
+       },
+       "苗栗區": {
+        "個人資料卡": {
+         "goal": 5,
+         "done": 1
+        },
+        "御本尊": {
+         "goal": 0,
+         "done": 0
+        },
+        "My創新": {
+         "goal": 9,
+         "done": 18
+        },
+        "實動會員": {
+         "goal": 50,
+         "done": 9
+        }
+       }
       },
-      "御本尊": {
-       "goal": 0,
-       "done": 2
-      },
-      "My創新": {
-       "goal": 8,
-       "done": 24
-      },
-      "實動會員": {
-       "goal": 146,
-       "done": 37
-      }
-     },
-     "苗栗區": {
-      "個人資料卡": {
-       "goal": 5,
-       "done": 1
-      },
-      "御本尊": {
-       "goal": 0,
-       "done": 0
-      },
-      "My創新": {
-       "goal": 9,
-       "done": 18
-      },
-      "實動會員": {
-       "goal": 50,
-       "done": 9
+      "x3": {
+       "新竹區": {
+        "goal3x": 18,
+        "prior": 0,
+        "by_year": {
+         "2026": 1
+        }
+       },
+       "竹縣區": {
+        "goal3x": 24,
+        "prior": 0,
+        "by_year": {
+         "2026": 6
+        }
+       },
+       "苗栗區": {
+        "goal3x": 16,
+        "prior": 0,
+        "by_year": {
+         "2026": 1
+        }
+       },
+       "竹苗圈合計": {
+        "goal3x": 58,
+        "prior": 0,
+        "by_year": {
+         "2026": 8
+        }
+       }
       }
      }
+    }
+   ],
+   "current": {
+    "data_date": "2026-11-29",
+    "depts": {
+     "ymd": {
+      "label": "男子部",
+      "expansion": [
+       {
+        "name": "新竹區",
+        "items": [
+         {
+          "item": "個人資料卡",
+          "goal": 9,
+          "done": 7,
+          "rate": 77.8
+         },
+         {
+          "item": "御本尊",
+          "goal": 0,
+          "done": 1,
+          "rate": null
+         },
+         {
+          "item": "My創新",
+          "goal": 23,
+          "done": 52,
+          "rate": 226.1
+         },
+         {
+          "item": "實動會員",
+          "goal": 127,
+          "done": 131,
+          "rate": 103.1
+         }
+        ]
+       },
+       {
+        "name": "竹縣區",
+        "items": [
+         {
+          "item": "個人資料卡",
+          "goal": 12,
+          "done": 14,
+          "rate": 116.7
+         },
+         {
+          "item": "御本尊",
+          "goal": 0,
+          "done": 2,
+          "rate": null
+         },
+         {
+          "item": "My創新",
+          "goal": 25,
+          "done": 42,
+          "rate": 168.0
+         },
+         {
+          "item": "實動會員",
+          "goal": 146,
+          "done": 123,
+          "rate": 84.2
+         }
+        ]
+       },
+       {
+        "name": "苗栗區",
+        "items": [
+         {
+          "item": "個人資料卡",
+          "goal": 7,
+          "done": 1,
+          "rate": 14.3
+         },
+         {
+          "item": "御本尊",
+          "goal": 0,
+          "done": 0,
+          "rate": null
+         },
+         {
+          "item": "My創新",
+          "goal": 30,
+          "done": 21,
+          "rate": 70.0
+         },
+         {
+          "item": "實動會員",
+          "goal": 43,
+          "done": 28,
+          "rate": 65.1
+         }
+        ]
+       },
+       {
+        "name": "竹苗圈合計",
+        "items": [
+         {
+          "item": "個人資料卡",
+          "goal": 28,
+          "done": 22,
+          "rate": 78.6
+         },
+         {
+          "item": "御本尊",
+          "goal": 0,
+          "done": 3,
+          "rate": null
+         },
+         {
+          "item": "My創新",
+          "goal": 78,
+          "done": 115,
+          "rate": 147.4
+         },
+         {
+          "item": "實動會員",
+          "goal": 316,
+          "done": 282,
+          "rate": 89.2
+         }
+        ],
+        "total": true
+       }
+      ],
+      "x3": [
+       {
+        "name": "新竹區",
+        "total": false,
+        "goal3x": 18,
+        "prior": 0,
+        "ygoal": 18,
+        "ydone": 7,
+        "yrate": 38.9,
+        "remain": 11,
+        "cum": 7,
+        "crate": 38.9,
+        "raw": {
+         "兩年三倍 目標": "18",
+         "2026 達成": "7",
+         "達成率": "38.9%",
+         "還差": "11"
+        }
+       },
+       {
+        "name": "竹縣區",
+        "total": false,
+        "goal3x": 24,
+        "prior": 0,
+        "ygoal": 24,
+        "ydone": 14,
+        "yrate": 58.3,
+        "remain": 10,
+        "cum": 14,
+        "crate": 58.3,
+        "raw": {
+         "兩年三倍 目標": "24",
+         "2026 達成": "14",
+         "達成率": "58.3%",
+         "還差": "10"
+        }
+       },
+       {
+        "name": "苗栗區",
+        "total": false,
+        "goal3x": 16,
+        "prior": 0,
+        "ygoal": 16,
+        "ydone": 1,
+        "yrate": 6.2,
+        "remain": 15,
+        "cum": 1,
+        "crate": 6.2,
+        "raw": {
+         "兩年三倍 目標": "16",
+         "2026 達成": "1",
+         "達成率": "6.2%",
+         "還差": "15"
+        }
+       },
+       {
+        "name": "竹苗圈合計",
+        "total": true,
+        "goal3x": 58,
+        "prior": 0,
+        "ygoal": 58,
+        "ydone": 22,
+        "yrate": 37.9,
+        "remain": 36,
+        "cum": 22,
+        "crate": 37.9,
+        "raw": {
+         "兩年三倍 目標": "58",
+         "2026 達成": "22",
+         "達成率": "37.9%",
+         "還差": "36"
+        }
+       }
+      ],
+      "x3_headers": [
+       "圈／區",
+       "兩年三倍 目標",
+       "2026 達成",
+       "達成率",
+       "還差"
+      ],
+      "x3_updated": "2026/11/29 21:00",
+      "x3_url": "https://twsgiywd.github.io/2027-twsgi-goals/ymd.html"
+     },
+     "ywd": {
+      "label": "女子部",
+      "expansion": [
+       {
+        "name": "新竹區",
+        "items": [
+         {
+          "item": "個人資料卡",
+          "goal": 9,
+          "done": 1,
+          "rate": 11.1
+         },
+         {
+          "item": "御本尊",
+          "goal": 0,
+          "done": 0,
+          "rate": null
+         },
+         {
+          "item": "My創新",
+          "goal": 36,
+          "done": 31,
+          "rate": 86.1
+         },
+         {
+          "item": "實動會員",
+          "goal": 88,
+          "done": 81,
+          "rate": 92.0
+         }
+        ]
+       },
+       {
+        "name": "竹縣區",
+        "items": [
+         {
+          "item": "個人資料卡",
+          "goal": 6,
+          "done": 6,
+          "rate": 100.0
+         },
+         {
+          "item": "御本尊",
+          "goal": 0,
+          "done": 2,
+          "rate": null
+         },
+         {
+          "item": "My創新",
+          "goal": 8,
+          "done": 24,
+          "rate": 300.0
+         },
+         {
+          "item": "實動會員",
+          "goal": 146,
+          "done": 37,
+          "rate": 25.3
+         }
+        ]
+       },
+       {
+        "name": "苗栗區",
+        "items": [
+         {
+          "item": "個人資料卡",
+          "goal": 5,
+          "done": 1,
+          "rate": 20.0
+         },
+         {
+          "item": "御本尊",
+          "goal": 0,
+          "done": 0,
+          "rate": null
+         },
+         {
+          "item": "My創新",
+          "goal": 9,
+          "done": 18,
+          "rate": 200.0
+         },
+         {
+          "item": "實動會員",
+          "goal": 50,
+          "done": 9,
+          "rate": 18.0
+         }
+        ]
+       },
+       {
+        "name": "竹苗圈合計",
+        "items": [
+         {
+          "item": "個人資料卡",
+          "goal": 20,
+          "done": 8,
+          "rate": 40.0
+         },
+         {
+          "item": "御本尊",
+          "goal": 0,
+          "done": 2,
+          "rate": null
+         },
+         {
+          "item": "My創新",
+          "goal": 53,
+          "done": 73,
+          "rate": 137.7
+         },
+         {
+          "item": "實動會員",
+          "goal": 284,
+          "done": 127,
+          "rate": 44.7
+         }
+        ],
+        "total": true
+       }
+      ],
+      "x3": [
+       {
+        "name": "新竹區",
+        "total": false,
+        "goal3x": 18,
+        "prior": 0,
+        "ygoal": 18,
+        "ydone": 1,
+        "yrate": 5.6,
+        "remain": 17,
+        "cum": 1,
+        "crate": 5.6,
+        "raw": {
+         "兩年三倍 目標": "18",
+         "2026 達成": "1",
+         "達成率": "5.6%",
+         "還差": "17"
+        }
+       },
+       {
+        "name": "竹縣區",
+        "total": false,
+        "goal3x": 24,
+        "prior": 0,
+        "ygoal": 24,
+        "ydone": 6,
+        "yrate": 25.0,
+        "remain": 18,
+        "cum": 6,
+        "crate": 25.0,
+        "raw": {
+         "兩年三倍 目標": "24",
+         "2026 達成": "6",
+         "達成率": "25.0%",
+         "還差": "18"
+        }
+       },
+       {
+        "name": "苗栗區",
+        "total": false,
+        "goal3x": 16,
+        "prior": 0,
+        "ygoal": 16,
+        "ydone": 1,
+        "yrate": 6.2,
+        "remain": 15,
+        "cum": 1,
+        "crate": 6.2,
+        "raw": {
+         "兩年三倍 目標": "16",
+         "2026 達成": "1",
+         "達成率": "6.2%",
+         "還差": "15"
+        }
+       },
+       {
+        "name": "竹苗圈合計",
+        "total": true,
+        "goal3x": 58,
+        "prior": 0,
+        "ygoal": 58,
+        "ydone": 8,
+        "yrate": 13.8,
+        "remain": 50,
+        "cum": 8,
+        "crate": 13.8,
+        "raw": {
+         "兩年三倍 目標": "58",
+         "2026 達成": "8",
+         "達成率": "13.8%",
+         "還差": "50"
+        }
+       }
+      ],
+      "x3_headers": [
+       "圈／區",
+       "兩年三倍 目標",
+       "2026 達成",
+       "達成率",
+       "還差"
+      ],
+      "x3_updated": "2026/11/29 21:00",
+      "x3_url": "https://twsgiywd.github.io/2027-twsgi-goals/ywd.html"
+     }
     },
-    "x3": null
+    "x3_prior_source": {}
    }
-  },
-  {
-   "date": "2026-11-29",
-   "ymd": {
-    "expansion": {
-     "新竹區": {
-      "個人資料卡": {
-       "goal": 9,
-       "done": 7
-      },
-      "御本尊": {
-       "goal": 0,
-       "done": 1
-      },
-      "My創新": {
-       "goal": 23,
-       "done": 52
-      },
-      "實動會員": {
-       "goal": 127,
-       "done": 131
-      }
-     },
-     "竹縣區": {
-      "個人資料卡": {
-       "goal": 12,
-       "done": 14
-      },
-      "御本尊": {
-       "goal": 0,
-       "done": 2
-      },
-      "My創新": {
-       "goal": 25,
-       "done": 42
-      },
-      "實動會員": {
-       "goal": 146,
-       "done": 123
-      }
-     },
-     "苗栗區": {
-      "個人資料卡": {
-       "goal": 7,
-       "done": 1
-      },
-      "御本尊": {
-       "goal": 0,
-       "done": 0
-      },
-      "My創新": {
-       "goal": 30,
-       "done": 21
-      },
-      "實動會員": {
-       "goal": 43,
-       "done": 28
-      }
-     }
-    },
-    "x3": {
-     "新竹區": {
-      "goal": 18,
-      "done": 7
-     },
-     "竹縣區": {
-      "goal": 24,
-      "done": 14
-     },
-     "苗栗區": {
-      "goal": 16,
-      "done": 1
-     },
-     "竹苗圈合計": {
-      "goal": 58,
-      "done": 22
-     }
-    }
-   },
-   "ywd": {
-    "expansion": {
-     "新竹區": {
-      "個人資料卡": {
-       "goal": 9,
-       "done": 1
-      },
-      "御本尊": {
-       "goal": 0,
-       "done": 0
-      },
-      "My創新": {
-       "goal": 36,
-       "done": 31
-      },
-      "實動會員": {
-       "goal": 88,
-       "done": 81
-      }
-     },
-     "竹縣區": {
-      "個人資料卡": {
-       "goal": 6,
-       "done": 6
-      },
-      "御本尊": {
-       "goal": 0,
-       "done": 2
-      },
-      "My創新": {
-       "goal": 8,
-       "done": 24
-      },
-      "實動會員": {
-       "goal": 146,
-       "done": 37
-      }
-     },
-     "苗栗區": {
-      "個人資料卡": {
-       "goal": 5,
-       "done": 1
-      },
-      "御本尊": {
-       "goal": 0,
-       "done": 0
-      },
-      "My創新": {
-       "goal": 9,
-       "done": 18
-      },
-      "實動會員": {
-       "goal": 50,
-       "done": 9
-      }
-     }
-    },
-    "x3": {
-     "新竹區": {
-      "goal": 18,
-      "done": 1
-     },
-     "竹縣區": {
-      "goal": 24,
-      "done": 6
-     },
-     "苗栗區": {
-      "goal": 16,
-      "done": 1
-     },
-     "竹苗圈合計": {
-      "goal": 58,
-      "done": 8
-     }
-    }
-   }
   }
- ]
+ }
 }
